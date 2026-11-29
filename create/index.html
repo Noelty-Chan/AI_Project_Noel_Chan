@@ -39,7 +39,11 @@
         <div class="top-account-actions" id="top-account-actions"><button
             class="top-signin" id="top-signin">Sign in</button><button class="top-signup" id="top-signup">Create
             account</button></div>
-        <div class="top-account-user hidden" id="top-account-user"><span id="top-account-email"></span><button
+        <div class="top-account-user hidden" id="top-account-user"><div class="account-session-indicator" role="status" title="Signed in"
+            aria-label="Signed in"><span class="account-avatar" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.25" />
+                <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+              </svg></span><span class="account-session-label">Signed in</span></div><button
             id="top-signout">Sign out</button></div>
       </header>
       <section class="intro" id="intro">
@@ -97,7 +101,7 @@
           </div>
           <div class="section-heading quote-heading">
             <div>
-              <h2>Your reminder</h2>
+              <h2>Your quote</h2>
             </div>
             <div class="quote-actions"><button class="shuffle-button" id="shuffle-button">Randomize</button></div>
           </div>
@@ -107,7 +111,7 @@
             <div class="quote-image" id="quote-image">
               <div class="image-shade"></div>
               <div class="image-topline"><span class="image-tag"><i></i> <span id="quote-category">A THOUGHT TO
-                    KEEP</span></span><button class="image-heart" id="favorite-button" aria-label="Save this quote"><svg
+                    KEEP</span></span><button class="image-bookmark" id="favorite-button" aria-label="Save this quote"><svg
                     viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6.5 4.75A1.75 1.75 0 0 1 8.25 3h7.5a1.75 1.75 0 0 1 1.75 1.75V21l-6-3.8L5.5 21V4.75z" />
                   </svg></button></div>

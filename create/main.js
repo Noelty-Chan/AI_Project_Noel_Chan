@@ -145,7 +145,6 @@ function setUser(nextUser) {
   const signedIn = Boolean(user);
   $("top-account-actions").classList.toggle("hidden", signedIn);
   $("top-account-user").classList.toggle("hidden", !signedIn);
-  $("top-account-email").textContent = signedIn ? user.email : "";
   renderQuote(); renderSaved();
 }
 

@@ -1,6 +1,6 @@
 :root {
     --paper: #f8f7f4;
-    --ink: #252722;
+    --ink: #292019;
     --muted: #8b8b81;
     --caramel: #b18455;
     --line: #e9e7e0;
@@ -87,7 +87,7 @@ button,
     width: 29px;
     height: 29px;
     border-radius: 50%;
-    background: #83896e;
+    background: #9b7048;
     color: white;
     font: italic 19px var(--serif)
 }
@@ -130,24 +130,24 @@ button,
 
 .nav-item:hover {
     background: #e8e7df;
-    color: #252722
+    color: #292019
 }
 
 .nav-item.active {
     background: white;
-    color: #272922;
-    box-shadow: 0 2px 8px #28281e09
+    color: #292019;
+    box-shadow: 0 2px 8px #09060309
 }
 
 .nav-icon {
     font-size: 19px;
-    color: #7f856b;
+    color: #8a6b48;
     line-height: 1
 }
 
 .nav-arrow {
     margin-left: auto;
-    color: #81836f
+    color: #8a6b48
 }
 
 .saved-count {
@@ -156,7 +156,7 @@ button,
     border-radius: 12px;
     padding: 2px 7px;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
-    color: #74766a
+    color: #8a6b48
 }
 
 .nav-item.active .saved-count {
@@ -166,7 +166,7 @@ button,
 .side-note {
     position: relative;
     padding: 19px 16px 16px;
-    background: #e8e8de;
+    background: #eadcc8;
     border-radius: 9px;
     min-height: 153px;
     overflow: hidden
@@ -174,13 +174,13 @@ button,
 
 .note-sparkle {
     font-size: 19px;
-    color: #858b6d
+    color: #b18455
 }
 
 .side-note p {
     font: italic 16px/1.45 var(--serif);
     margin: 12px 0 15px;
-    color: #515448
+    color: #493727
 }
 
 .note-byline {
@@ -232,7 +232,7 @@ button,
     display: inline-block;
     width: 6px;
     height: 6px;
-    background: #9da582;
+    background: #b88a57;
     border-radius: 50%;
     margin-right: 6px;
     vertical-align: middle
@@ -253,7 +253,7 @@ button,
 .saved-title h1 em,
 .auth-modal h2 em {
     font-weight: 500;
-    color: #858a6e
+    color: #b18455
 }
 
 .intro>p,
@@ -291,7 +291,7 @@ button,
 
 .step-number {
     font: italic clamp(16px, calc(1vw + 12px), 18px) var(--serif);
-    color: #a0a18e
+    color: #b49f84
 }
 
 .section-heading h2 {
@@ -320,7 +320,7 @@ button,
     border: 1px solid #e6e4dd;
     background: transparent;
     border-radius: 20px;
-    color: #73746a;
+    color: #8a6b48;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     transition: .2s
 }
@@ -330,13 +330,13 @@ button,
 }
 
 .mood-chip:hover {
-    border-color: #c7c9b6
+    border-color: #8a6b48
 }
 
 .mood-chip.selected {
-    background: #e9eade;
-    border-color: #e9eade;
-    color: #5f654e
+    background: #eadcc8;
+    border-color: #eadcc8;
+    color: #493727
 }
 
 .quote-heading {
@@ -346,7 +346,7 @@ button,
 .shuffle-button {
     border: 0;
     background: none;
-    color: #898b7b;
+    color: #8a6b48;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     padding: 6px 0
 }
@@ -374,7 +374,7 @@ button,
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 8px 30px #34352d13;
+    box-shadow: 0 8px 30px #09060313;
     transition: background-image .3s
 }
 
@@ -399,12 +399,12 @@ button,
 }
 
 .image-tag i {
-    background: #d5d8b4;
+    background: #e4bc8a;
     width: 5px;
     height: 5px
 }
 
-.image-heart {
+.image-bookmark {
     border: 1px solid #ffffff72;
     background: #ffffff14;
     color: white;
@@ -416,8 +416,8 @@ button,
     transition: .2s
 }
 
-.image-heart:hover,
-.image-heart.is-saved {
+.image-bookmark:hover,
+.image-bookmark.is-saved {
     background: #ffffff30;
     color: white
 }
@@ -438,7 +438,7 @@ button,
 .quote-rule {
     height: 1px;
     width: 33px;
-    background: #d8d9bd;
+    background: #e4bc8a;
     margin: 18px 0 11px
 }
 
@@ -464,7 +464,7 @@ button,
     padding: 11px 15px;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     letter-spacing: .15px;
-    box-shadow: 0 2px 5px #4144351c;
+    box-shadow: 0 2px 5px #0906031c;
     transition: .2s
 }
 
@@ -508,12 +508,12 @@ button,
     right: 18px;
     top: 13px;
     font-size: 36px;
-    color: #d3d5c5
+    color: #eadcc8
 }
 
 .card-eyebrow {
     position: relative;
-    color: #8b8d75;
+    color: #8a6b48;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     letter-spacing: 1.4px
 }
@@ -528,7 +528,7 @@ button,
 .account-card>p {
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     line-height: 1.7;
-    color: #828378;
+    color: #8a6b48;
     margin: 0 0 18px
 }
 
@@ -576,7 +576,7 @@ button,
 
 .tip-icon {
     font-size: 17px;
-    color: #999d7b
+    color: #c89c68
 }
 
 .quote-tip .card-eyebrow {
@@ -585,7 +585,7 @@ button,
 
 .quote-tip p {
     font: italic clamp(16px, calc(1vw + 12px), 18px)/1.45 var(--serif);
-    color: #686a5e;
+    color: #8a6b48;
     margin: 7px 0 0
 }
 
@@ -614,7 +614,7 @@ button,
 }
 
 .page-footer b {
-    color: #989e7c;
+    color: #c89c68;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     padding-left: 4px
 }
@@ -647,7 +647,7 @@ button,
     border: 1px solid #d9d9cd;
     border-radius: 4px;
     background: transparent;
-    color: #6e725c;
+    color: #8a6b48;
     padding: 10px 13px;
     font-size: clamp(16px, calc(1vw + 12px), 18px)
 }
@@ -728,7 +728,7 @@ button,
 
 .empty-state h3 {
     font: 500 25px var(--serif);
-    color: #414239;
+    color: #292019;
     margin: 12px 0 7px
 }
 
@@ -752,12 +752,12 @@ button,
     transform: translate(-50%, 15px);
     opacity: 0;
     pointer-events: none;
-    background: #34382e;
+    background: #38291d;
     color: white;
     padding: 12px 17px;
     border-radius: 5px;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
-    box-shadow: 0 6px 20px #2023192b;
+    box-shadow: 0 6px 20px #0906032b;
     transition: .25s
 }
 
@@ -770,7 +770,7 @@ button,
     position: fixed;
     inset: 0;
     z-index: 30;
-    background: #24262079;
+    background: #1a151179;
     backdrop-filter: blur(4px);
     display: grid;
     place-items: center;
@@ -783,7 +783,7 @@ button,
     width: min(100%, 420px);
     padding: 39px 43px 26px;
     border-radius: 8px;
-    box-shadow: 0 20px 80px #14161142;
+    box-shadow: 0 20px 80px #09060342;
     animation: modal-in .2s ease-out
 }
 
@@ -845,15 +845,15 @@ button,
     border-radius: 4px;
     background: #fffefa;
     padding: 11px 12px;
-    color: #33352e;
+    color: #292019;
     font: clamp(16px, calc(1vw + 12px), 18px) var(--sans);
     outline: none;
     margin-bottom: 14px
 }
 
 .auth-modal input:focus {
-    border-color: #969b7d;
-    box-shadow: 0 0 0 3px #9da2831b
+    border-color: #bf925c;
+    box-shadow: 0 0 0 3px #bf925c2b
 }
 
 .auth-modal input::placeholder {
@@ -889,7 +889,7 @@ button,
     border: 0;
     padding: 0;
     background: transparent;
-    color: #5b604c;
+    color: #493727;
     font-weight: 700;
     font-size: clamp(16px, calc(1vw + 12px), 18px)
 }
@@ -1098,7 +1098,7 @@ button,
         display: block;
         border: 0;
         background: transparent;
-        color: #777b63;
+        color: #8a6b48;
         font-size: clamp(16px, calc(1vw + 12px), 18px)
     }
 
@@ -1253,7 +1253,7 @@ button,
     border: 1px solid #eeece5;
     border-radius: 9px;
     padding: 35px 40px 26px;
-    box-shadow: 0 15px 55px #33352b0a
+    box-shadow: 0 15px 55px #0906030a
 }
 
 .auth-page-mark {
@@ -1262,8 +1262,8 @@ button,
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: #eeefe6;
-    color: #888d70;
+    background: #eadcc8;
+    color: #b18455;
     font-size: 18px;
     margin-bottom: 20px
 }
@@ -1276,7 +1276,7 @@ button,
 
 .auth-page-card h1 em {
     font-weight: 500;
-    color: #858a6e
+    color: #b18455
 }
 
 .auth-page-description {
@@ -1301,15 +1301,15 @@ button,
     border-radius: 4px;
     background: #fff;
     padding: 12px;
-    color: #33352e;
+    color: #292019;
     font: clamp(16px, calc(1vw + 12px), 18px) var(--sans);
     outline: none;
     margin-bottom: 15px
 }
 
 .auth-page-card input:focus {
-    border-color: #969b7d;
-    box-shadow: 0 0 0 3px #9da2831b
+    border-color: #bf925c;
+    box-shadow: 0 0 0 3px #bf925c2b
 }
 
 .auth-page-card input::placeholder {
@@ -1345,7 +1345,7 @@ button,
     border: 0;
     padding: 0;
     background: transparent;
-    color: #5b604c;
+    color: #493727;
     font-weight: 700;
     font-size: clamp(16px, calc(1vw + 12px), 18px)
 }
@@ -1359,7 +1359,7 @@ button,
 }
 
 .auth-back-link:hover {
-    color: #555a48
+    color: #493727
 }
 
 .auth-page-footer {
@@ -1370,7 +1370,7 @@ button,
 }
 
 .auth-page-footer span {
-    color: #989e7c;
+    color: #c89c68;
     padding-left: 4px
 }
 
@@ -1388,7 +1388,7 @@ button,
     }
 }
 
-.image-heart svg {
+.image-bookmark svg {
     width: 17px;
     height: 17px;
     display: block;
@@ -1400,7 +1400,7 @@ button,
     stroke-linejoin: round
 }
 
-.image-heart.is-saved svg {
+.image-bookmark.is-saved svg {
     fill: currentColor
 }
 
@@ -1454,7 +1454,7 @@ button,
 .saved-signout {
     border: 0;
     background: transparent;
-    color: #777b63;
+    color: #8a6b48;
     font-size: clamp(16px, calc(1vw + 12px), 18px)
 }
 
@@ -1523,7 +1523,7 @@ button,
 }
 
 .saved-page-footer span {
-    color: #989e7c;
+    color: #c89c68;
     padding-left: 4px
 }
 
@@ -1677,19 +1677,19 @@ button,
     border: 0;
     outline: 0;
     background: transparent;
-    color: #65685a;
+    color: #493727;
     font: clamp(16px, calc(1vw + 12px), 18px) var(--sans);
     padding: 9px 17px 9px 0;
     cursor: pointer;
-    background-image: linear-gradient(45deg, transparent 50%, #888a77 50%), linear-gradient(135deg, #888a77 50%, transparent 50%);
+    background-image: linear-gradient(45deg, transparent 50%, #8a6b48 50%), linear-gradient(135deg, #8a6b48 50%, transparent 50%);
     background-position: calc(100% - 4px) 12px, 100% 12px;
     background-size: 5px 5px;
     background-repeat: no-repeat
 }
 
 .theme-select-wrap:focus-within {
-    border-color: #a2a58d;
-    box-shadow: 0 0 0 3px #9da2831b
+    border-color: #bf925c;
+    box-shadow: 0 0 0 3px #bf925c2b
 }
 
 @media(max-width:560px) {
@@ -1926,7 +1926,7 @@ button,
 .top-account-user button {
     border: 0;
     background: transparent;
-    color: #656a52;
+    color: #8a6b48;
     font: 600 clamp(16px, calc(1vw + 12px), 18px) var(--sans);
     padding: 7px 0
 }
@@ -2058,7 +2058,7 @@ button,
 }
 
 .preview-spec span:last-child {
-    color: #777b63
+    color: #8a6b48
 }
 
 .quote-image {
@@ -2075,14 +2075,14 @@ button,
     border: 1px solid #deddd4;
     border-radius: 4px;
     background: transparent;
-    color: #737665;
+    color: #8a6b48;
     padding: 10px 12px;
     font: 500 clamp(16px, calc(1vw + 12px), 18px) var(--sans);
     white-space: nowrap
 }
 
 .change-bg-button:hover {
-    background: #eeede7
+    background: #292019
 }
 
 .card-actions {
@@ -2111,7 +2111,7 @@ button,
 }
 
 .quote-copy.has-light-panel .quote-rule {
-    background: #777b63
+    background: #8a6b48
 }
 
 .quote-copy.has-light-panel .quote-author {
@@ -2171,7 +2171,7 @@ button,
 }
 
 .saved-signin {
-    color: #656a52;
+    color: #8a6b48;
     font-size: clamp(16px, calc(1vw + 12px), 18px);
     font-weight: 600;
     text-decoration: none
@@ -2806,8 +2806,8 @@ select:focus-visible {
 }
 
 .quote-copy.has-light-panel .quote-rule {
-    color: #6b654a;
-    background-color: #6b654a;
+    color: #493727;
+    background-color: #493727;
 }
 
 .auth-back-link:hover {
@@ -3124,4 +3124,62 @@ select:focus-visible {
 .saved-page-footer {
     border-color: #46382b;
     color: #a79276;
+}
+
+.account-session-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #f0e4d2;
+    font-size: clamp(16px, calc(1vw + 12px), 18px);
+    white-space: nowrap;
+}
+
+.account-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #8a6b48;
+    border-radius: 50%;
+    background: #33261c;
+    color: #e4bc8a;
+}
+
+.account-avatar::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #1a1511;
+    border-radius: 50%;
+    background: #c89c68;
+}
+
+.account-avatar svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.account-session-label {
+    color: #f0e4d2;
+}
+
+@media (max-width: 380px) {
+    .account-session-indicator { gap: 6px; }
+    .account-avatar { flex-basis: 32px; width: 32px; height: 32px; }
+    .account-session-label { font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+    .saved-top-actions .account-session-indicator { gap: 0; }
+    .saved-top-actions .account-session-label { display: none; }
 }

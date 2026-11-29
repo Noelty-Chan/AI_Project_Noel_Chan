@@ -16,7 +16,10 @@ const imageUrl = (id, width = 1600, height) => `https://images.unsplash.com/${id
 const imageSettingsKey = "inspo-quote:image-settings";
 const savedKey = (uid) => `stillword:saved:${uid}`;
 const removedKey = (uid) => `stillword:removed:${uid}`;
+const removedQuoteLifetime = 30 * 24 * 60 * 60 * 1000;
+const maxTimerDelay = 2_147_000_000;
 let currentUser = null;
+let removedExpiryTimer = null;
 
 function getSaved() {
   if (!currentUser) return [];
@@ -25,21 +28,54 @@ function getSaved() {
 }
 function getRemoved() {
   if (!currentUser) return [];
-  try { return JSON.parse(localStorage.getItem(removedKey(currentUser.uid)) || "[]"); }
+  let items;
+  try { items = JSON.parse(localStorage.getItem(removedKey(currentUser.uid)) || "[]"); }
   catch { return []; }
+  if (!Array.isArray(items)) return [];
+  const now = Date.now();
+  let changed = false;
+  const activeItems = items.flatMap((item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      changed = true;
+      return [];
+    }
+    if (!Number.isFinite(item.removedAt)) {
+      item.removedAt = now;
+      changed = true;
+    }
+    if (now - item.removedAt >= removedQuoteLifetime) {
+      changed = true;
+      return [];
+    }
+    return [item];
+  });
+  if (changed) localStorage.setItem(removedKey(currentUser.uid), JSON.stringify(activeItems));
+  return activeItems;
 }
 function setSaved(items) { localStorage.setItem(savedKey(currentUser.uid), JSON.stringify(items)); }
 function setRemoved(items) { localStorage.setItem(removedKey(currentUser.uid), JSON.stringify(items)); }
+function scheduleRemovedExpiry(items) {
+  clearTimeout(removedExpiryTimer);
+  removedExpiryTimer = null;
+  if (!currentUser || items.length === 0) return;
+  const nextExpiry = Math.min(...items.map((item) => item.removedAt + removedQuoteLifetime));
+  const delay = Math.min(Math.max(0, nextExpiry - Date.now()), maxTimerDelay);
+  removedExpiryTimer = setTimeout(() => {
+    removedExpiryTimer = null;
+    renderSaved();
+  }, delay);
+}
 function renderSaved() {
   const items = getSaved();
   const removedItems = getRemoved();
+  scheduleRemovedExpiry(removedItems);
   $("saved-grid").replaceChildren();
   $("saved-grid").classList.toggle("hidden", !currentUser || items.length === 0);
   $("saved-empty").classList.toggle("hidden", currentUser && items.length > 0);
   $("saved-total").textContent = currentUser ? `${items.length} SAVED` : "";
   $("removed-quotes-section").classList.toggle("hidden", !currentUser || removedItems.length === 0);
   $("removed-quotes-list").replaceChildren();
-  $("saved-subtitle").textContent = currentUser ? `${items.length} reminder${items.length === 1 ? "" : "s"} you’ve saved along the way.` : "Sign in to see your saved quote images.";
+  $("saved-subtitle").textContent = currentUser ? `${items.length} quote${items.length === 1 ? "" : "s"} you’ve saved along the way.` : "Sign in to see your saved quote images.";
 
   if (!currentUser) {
     $("empty-title").textContent = "Your collection is waiting.";
@@ -73,7 +109,7 @@ function renderSaved() {
       const removedQuote = current.find((item) => item.text === quote.text && item.author === quote.author);
       if (!removedQuote) return;
       setSaved(current.filter((item) => item !== removedQuote));
-      setRemoved([removedQuote, ...getRemoved().filter((item) => item.text !== quote.text || item.author !== quote.author)]);
+      setRemoved([{ ...removedQuote, removedAt: Date.now() }, ...getRemoved().filter((item) => item.text !== quote.text || item.author !== quote.author)]);
       renderSaved();
     });
     actions.append(download, remove); copy.append(mood, text, author, actions); card.append(copy); $("saved-grid").append(card);
@@ -86,7 +122,9 @@ function renderSaved() {
     restore.setAttribute("aria-label", `Restore quote by ${quote.author}`);
     restore.addEventListener("click", () => {
       setRemoved(getRemoved().filter((item) => item.text !== quote.text || item.author !== quote.author));
-      setSaved([quote, ...getSaved()]);
+      const restoredQuote = { ...quote };
+      delete restoredQuote.removedAt;
+      setSaved([restoredQuote, ...getSaved()]);
       renderSaved();
     });
     row.append(summary, restore); $("removed-quotes-list").append(row);
@@ -143,7 +181,7 @@ function downloadQuote(quote) {
 $("saved-signout").addEventListener("click", () => signOut(auth));
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
-  $("saved-user").textContent = user ? user.email : "";
+  $("saved-user").classList.toggle("hidden", !user);
   $("saved-signin").classList.toggle("hidden", Boolean(user));
   $("saved-signout").classList.toggle("hidden", !user);
   renderSaved();
