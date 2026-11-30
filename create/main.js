@@ -16,6 +16,7 @@ const firebaseConfig = {
 const imageUrl = (id, width = 1600, height) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}${height ? `&h=${height}` : ""}&q=90`;
 const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.75A1.75 1.75 0 0 1 8.25 3h7.5a1.75 1.75 0 0 1 1.75 1.75V21l-6-3.8L5.5 21V4.75z"/></svg>';
 const imageSettingsKey = "inspo-quote:image-settings";
+const generatorReturnStateKey = "inspo-quote:generator-return-state";
 const backgroundImages = wallpapers.map((photo) => photo.id);
 let quoteIndex = Math.floor(Math.random() * quotes.length);
 let activeMood = "";
@@ -139,7 +140,40 @@ function downloadQuote(quote) {
   };
   image.onerror = () => showToast("The wallpaper couldn’t load. Please try again.");
 }
-function openAuth(mode = "signup") { window.location.href = `../signin/?mode=${encodeURIComponent(mode)}&return=create`; }
+function saveGeneratorStateForAuth() {
+  const quote = currentQuote();
+  const state = {
+    quoteText: quote.text,
+    quoteAuthor: quote.author,
+    backgroundImage: currentBackgroundImage,
+    customizations: Object.fromEntries(customizationIds.map((id) => [id, $(id).value]))
+  };
+  try { sessionStorage.setItem(generatorReturnStateKey, JSON.stringify(state)); } catch { /* Continue to sign-in if storage is unavailable. */ }
+}
+function restoreGeneratorStateAfterAuth() {
+  let state;
+  try {
+    const stored = sessionStorage.getItem(generatorReturnStateKey);
+    if (!stored) return;
+    state = JSON.parse(stored);
+    sessionStorage.removeItem(generatorReturnStateKey);
+  } catch { return; }
+  if (!state || typeof state !== "object") return;
+
+  const restoredQuoteIndex = quotes.findIndex((quote) => quote.text === state.quoteText && quote.author === state.quoteAuthor);
+  if (restoredQuoteIndex >= 0) quoteIndex = restoredQuoteIndex;
+  if (backgroundImages.includes(state.backgroundImage)) currentBackgroundImage = state.backgroundImage;
+  customizationIds.forEach((id) => {
+    const select = $(id);
+    const value = state.customizations?.[id];
+    if (Array.from(select.options).some((option) => option.value === value)) select.value = value;
+  });
+  activeMood = $("theme-select").value;
+}
+function openAuth(mode = "signup") {
+  saveGeneratorStateForAuth();
+  window.location.href = `../signin/?mode=${encodeURIComponent(mode)}&return=create`;
+}
 function setUser(nextUser) {
   user = nextUser;
   const signedIn = Boolean(user);
@@ -148,6 +182,7 @@ function setUser(nextUser) {
   renderQuote(); renderSaved();
 }
 
+restoreGeneratorStateAfterAuth();
 renderQuote(); renderSaved();
 onAuthStateChanged(auth, setUser);
 $("shuffle-button").addEventListener("click", nextQuote);
